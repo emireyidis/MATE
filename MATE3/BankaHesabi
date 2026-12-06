@@ -12,5 +12,5 @@ class BankaHesabi:
         else:
             print("Yetersiz bakiye")
 hesap = BankaHesabi("Mehmet",100)
-hesap.para_yatir("messi")
+hesap.para_yatir("100")
 hesap.para_cek(101)
