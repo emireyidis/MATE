@@ -1,0 +1,11 @@
+import pandas as pd
+
+veriler = {
+    "İsim": ["Elma", "Armut", "Muz"],
+    "Fiyat": [60, 30, 55],
+    "Stok": [75, 65, 45]
+}
+df = pd.DataFrame(veriler)
+
+print(df)
+print(df[df["Fiyat"]>40])

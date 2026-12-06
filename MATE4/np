@@ -1,0 +1,5 @@
+import numpy as np
+puan = np.array([50, 75, 90, 60, 85])
+print(np.average(puan))
+print(np.min(puan))
+print(np.max(puan))

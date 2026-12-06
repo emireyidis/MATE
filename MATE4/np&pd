@@ -1,0 +1,16 @@
+import numpy as np
+import pandas as pd
+
+adim = np.array([8000, 12000, 6500, 10000, 15000, 4000, 9000])
+ortalama = np.average(adim)
+toplam = np.sum(adim)
+print(f"Günlük ortalama adim sayisi {ortalama}")
+print(f"Haftalik toplam adim sayisi {toplam}")
+
+veriler = {
+    "Gun" : ['Pazartesi', 'Sali', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
+    "gunluk_adim" : [8000, 12000, 6500, 10000, 15000, 4000, 9000]
+}
+df = pd.DataFrame(veriler)
+
+print(df[df["gunluk_adim"]>10000])
