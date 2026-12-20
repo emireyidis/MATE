@@ -1,0 +1,37 @@
+import pandas as pd
+veri = {
+    "Calisan": ['Ali', 'Veli', 'Ayşe', 'Fatma', 'Ahmet', 'Mehmet', 'Can'],
+    "Maas": [25000, 27000, 24000, 26000, 28000, 250000, 23000]
+}
+df = pd.DataFrame(veri)
+
+ort1 = df["Maas"].mean()
+med1 = df["Maas"].median()
+
+print(f"İlk ortalama: {ort1}")
+print(f"İlk medyan: {med1}")
+
+q1 = df["Maas"].quantile(0.25)
+q3 = df["Maas"].quantile(0.75)
+
+IQR = q3 - q1
+
+LB = q1 - 1.5 * IQR
+UB = q3 + 1.5 * IQR
+
+
+df_yeni = df[(df["Maas"] >= LB) & (df["Maas"] <= UB)]
+
+ort2 = df_yeni["Maas"].mean()
+med2 = df_yeni["Maas"].median()
+
+print(f" Yeni ortalama: {ort2}")
+print(f" Yeni medyan: {med2}")
+
+ort_fark = abs(ort1 - ort2)
+med_fark = abs(med1 - med2)
+
+print(f"Ortalamalar farki {ort_fark}")
+print(f"Medyanlar farki {med_fark}")
+
+print(df_yeni)

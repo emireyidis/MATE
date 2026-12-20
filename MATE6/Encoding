@@ -1,0 +1,18 @@
+import pandas as pd
+
+veri = {
+    "Egitim_Seviyesi": ['İlkokul', 'Lise', 'Üniversite', 'Lise', 'İlkokul'],
+    "Sehir": ['İstanbul', 'Ankara', 'İzmir', 'Ankara', 'İstanbul']
+}
+df = pd.DataFrame(veri)
+
+siralama = {
+    "İlkokul": 0,
+    "Lise": 1,
+    "Üniversite": 2
+}
+
+df["Egitim_Seviyesi"] = df["Egitim_Seviyesi"].map(siralama)
+
+df = pd.get_dummies(df, columns=["Sehir"], dtype=int)
+print(df)

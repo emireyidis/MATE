@@ -1,0 +1,20 @@
+import pandas as pd
+
+veri = {
+    "Yas": [2, 5, 10, 1, 8],
+    "Kilometre": [20000, 75000, 150000, 12000, 110000]
+}
+
+df = pd.DataFrame(veri)
+print("Orijinal: ")
+print(df)
+
+df_minmax = (df - df.min()) / (df.max() - df.min())
+
+print("Min-Max Scaling:")
+print(df_minmax)
+
+df_standard = (df - df.mean()) / df.std(ddof=0)
+
+print("\nStandardization:")
+print(df_standard)
