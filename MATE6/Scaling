@@ -16,5 +16,5 @@ print(df_minmax)
 
 df_standard = (df - df.mean()) / df.std(ddof=0)
 
-print("\nStandardization:")
+print("Standardization:")
 print(df_standard)
